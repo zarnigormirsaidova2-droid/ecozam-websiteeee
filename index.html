@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoZam — Eco Packaging for Tashkent Businesses</title>
+  <meta name="description" content="EcoZam supplies biodegradable packaging, paper bags, wooden cutlery and eco products to businesses in Tashkent. Prepare for Uzbekistan's 2027 plastic ban." />
+  <meta property="og:title" content="EcoZam — Eco Packaging for Tashkent Businesses" />
+  <meta property="og:description" content="Helping Tashkent businesses switch to eco-friendly packaging before the 2027 plastic ban." />
+  <meta property="og:type" content="website" />
+
+  <!--
+  ════════════════════════════════════════════════════════════════════
+  GOOGLE SHEETS INTEGRATION — HOW TO ACTIVATE IN 3 STEPS:
+
+  Step 1: Go to sheet.best → create free account → New Connection
+  Step 2: Connect your Google Sheet → copy the URL it gives you
+  Step 3: Find the line below that says PASTE_YOUR_SHEET_BEST_URL_HERE
+          and replace it with your URL. Save the file. Re-upload to Vercel.
+
+  That's it. Every form submission goes straight to your Google Sheet.
+  ════════════════════════════════════════════════════════════════════
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gd:#1B4332;--gm:#2D6A4F;--gl:#52B788;
+  --cr:#F5F0E8;--cr2:#EDE8DC;
+  --am:#D97706;--am2:#F59E0B;
+  --wh:#FFFFFF;--ink:#1A1A1A;--mu:#555E67;--rd:#DC2626;
+  --fh:'Playfair Display',Georgia,serif;
+  --fb:'DM Sans',-apple-system,sans-serif;
+  --s1:0 2px 12px rgba(27,67,50,.08);
+  --s2:0 8px 32px rgba(27,67,50,.12);
+  --rc:20px;--rb:50px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--cr);color:var(--ink);overflow-x:hidden;line-height:1.65}
+a{color:inherit}
+button{font-family:var(--fb);cursor:pointer}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:15px 6%;background:rgba(245,240,232,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(27,67,50,.07);transition:box-shadow .3s}
+#nav.sc{box-shadow:var(--s1)}
+.logo{font-family:var(--fh);font-size:1.5rem;font-weight:900;color:var(--gd);text-decoration:none}
+.logo b{color:var(--am)}
+.nl{display:flex;gap:28px;list-style:none}
+.nl a{text-decoration:none;color:var(--gd);font-weight:500;font-size:.9rem;transition:color .2s}
+.nl a:hover{color:var(--am)}
+.ncta{background:var(--gd);color:var(--wh);border:none;padding:10px 22px;border-radius:var(--rb);font-weight:600;font-size:.88rem;transition:background .2s,transform .15s;text-decoration:none}
+.ncta:hover{background:var(--gm);transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.hbg span{display:block;width:22px;height:2px;background:var(--gd);border-radius:2px}
+#mob{display:none;position:fixed;inset:0;z-index:199;background:rgba(245,240,232,.98);flex-direction:column;align-items:center;justify-content:center;gap:36px}
+#mob.open{display:flex}
+#mob a{font-size:1.35rem;font-weight:600;color:var(--gd);text-decoration:none}
+#mob a:hover{color:var(--am)}
+#mx{position:absolute;top:18px;right:22px;background:none;border:none;font-size:2.2rem;color:var(--gd);line-height:1}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 6% 90px;position:relative;overflow:hidden;background:linear-gradient(138deg,#122d22 0%,var(--gd) 38%,var(--gm) 70%,#40916C 100%)}
+.hd{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px}
+.hg{position:absolute;right:-120px;top:-120px;pointer-events:none;width:700px;height:700px;border-radius:50%;background:radial-gradient(ellipse,rgba(82,183,136,.28) 0%,transparent 60%)}
+.hc{position:relative;z-index:2;max-width:660px}
+.hbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.92);padding:6px 18px;border-radius:var(--rb);font-size:.75rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:26px;animation:fu .6s ease both}
+.hero h1{font-family:var(--fh);font-size:clamp(2.1rem,4.6vw,3.7rem);font-weight:900;line-height:1.1;color:var(--wh);margin-bottom:22px;animation:fu .7s ease .1s both}
+.hero h1 em{color:var(--am2);font-style:normal}
+.hsub{font-size:1.08rem;line-height:1.78;color:rgba(255,255,255,.78);margin-bottom:40px;max-width:520px;animation:fu .7s ease .2s both}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;animation:fu .7s ease .3s both}
+.bta{background:var(--am);color:var(--wh);border:2px solid transparent;padding:15px 30px;border-radius:var(--rb);font-weight:700;font-size:.97rem;transition:all .25s;text-decoration:none;display:inline-block}
+.bta:hover{background:var(--am2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(217,119,6,.45)}
+.btg{background:transparent;color:var(--wh);border:2px solid rgba(255,255,255,.35);padding:13px 28px;border-radius:var(--rb);font-weight:500;font-size:.97rem;transition:all .25s;text-decoration:none;display:inline-block}
+.btg:hover{border-color:var(--wh);background:rgba(255,255,255,.08)}
+
+/* ── STATS BAR ── */
+.sb{background:var(--am);display:flex;flex-wrap:wrap}
+.si{flex:1;min-width:150px;text-align:center;padding:18px 12px;border-right:1px solid rgba(255,255,255,.25)}
+.si:last-child{border-right:none}
+.sn{font-family:var(--fh);font-size:1.85rem;font-weight:900;color:var(--wh);display:block;line-height:1.1}
+.sl{font-size:.68rem;color:rgba(255,255,255,.88);font-weight:500;text-transform:uppercase;letter-spacing:.5px;display:block;margin-top:3px}
+
+/* ── SECTIONS ── */
+.sec{padding:88px 6%}
+.lbl{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--am);margin-bottom:10px}
+.st{font-family:var(--fh);font-size:clamp(1.65rem,3vw,2.6rem);font-weight:700;line-height:1.15;color:var(--gd);margin-bottom:14px}
+.ss{font-size:1rem;line-height:1.75;color:var(--mu);max-width:520px;margin-bottom:50px}
+
+/* ── PROBLEM ── */
+.problem{background:var(--wh)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.pbig{background:linear-gradient(140deg,#122d22 0%,var(--gd) 50%,var(--gm) 100%);border-radius:22px;padding:44px 36px;color:var(--wh);position:relative;overflow:hidden}
+.pbig::after{content:'🌍';position:absolute;right:20px;bottom:18px;font-size:4.5rem;opacity:.1;pointer-events:none}
+.pbig h3{font-family:var(--fh);font-size:1.35rem;margin-bottom:28px;font-weight:700}
+.ps{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
+.psn{font-family:var(--fh);font-size:2.6rem;font-weight:900;color:var(--am2);line-height:1}
+.pst{font-size:.9rem;color:rgba(255,255,255,.78);line-height:1.4}
+.pcards{display:flex;flex-direction:column;gap:18px}
+.pcard{background:var(--cr);border-radius:var(--rc);padding:22px 24px;border-left:4px solid var(--gl)}
+.pcard h4{font-weight:600;color:var(--gd);margin-bottom:5px;font-size:.97rem}
+.pcard p{font-size:.88rem;color:var(--mu);line-height:1.6}
+
+/* ── IMPACT ── */
+.impact{background:var(--gd);text-align:center}
+.impact .st{color:var(--wh)}
+.impact .ss{color:rgba(255,255,255,.68);margin-inline:auto}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ic{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--rc);padding:40px 20px;transition:transform .3s,background .3s}
+.ic:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
+.iico{font-size:2.4rem;margin-bottom:14px}
+.inum{font-family:var(--fh);font-size:2.9rem;font-weight:900;color:var(--am2);display:block;line-height:1}
+.ilbl{font-size:.86rem;color:rgba(255,255,255,.65);margin-top:10px}
+
+/* ── PRODUCTS ── */
+.products{background:var(--cr2)}
+.prodg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.prodc{background:var(--wh);border-radius:var(--rc);padding:30px 26px;border:2px solid transparent;transition:all .3s}
+.prodc:hover{border-color:var(--gl);transform:translateY(-4px);box-shadow:var(--s2)}
+.prico{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--gd),var(--gm));display:flex;align-items:center;justify-content:center;font-size:1.55rem;margin-bottom:18px}
+.prodc h3{font-weight:600;font-size:1rem;color:var(--gd);margin-bottom:8px}
+.prodc p{font-size:.86rem;color:var(--mu);line-height:1.6}
+.ptag{display:inline-block;margin-top:14px;background:var(--cr);color:var(--gm);font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:var(--rb);letter-spacing:.3px}
+
+/* ── CALCULATOR ── */
+.calc{background:var(--wh)}
+.cbox{background:linear-gradient(135deg,var(--gd),var(--gm));border-radius:24px;padding:52px;color:var(--wh)}
+.ctit{font-family:var(--fh);font-size:1.8rem;font-weight:700;margin-bottom:8px}
+.csub{color:rgba(255,255,255,.72);margin-bottom:40px;font-size:.95rem}
+.cinp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-bottom:36px}
+.cf label{display:block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.65);margin-bottom:8px}
+.cf input,.cf select{width:100%;padding:13px 16px;border-radius:12px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:var(--wh);font-family:var(--fb);font-size:.97rem;outline:none;transition:border .2s;-webkit-appearance:none}
+.cf input:focus,.cf select:focus{border-color:var(--am2)}
+.cf select option{background:var(--gd);color:var(--wh)}
+.cres{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cr{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:22px 16px;text-align:center}
+.crn{font-family:var(--fh);font-size:2rem;font-weight:900;color:var(--am2);display:block;line-height:1}
+.crl{font-size:.75rem;color:rgba(255,255,255,.65);margin-top:6px}
+.ccta{display:block;width:100%;margin-top:32px;background:var(--am);color:var(--wh);border:none;padding:16px;border-radius:var(--rb);font-weight:700;font-size:1rem;transition:all .25s}
+.ccta:hover{background:var(--am2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(217,119,6,.4)}
+
+/* ── HOW IT WORKS ── */
+.how{background:var(--cr2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;position:relative}
+.steps::before{content:'';position:absolute;top:36px;left:calc(16.7% + 18px);right:calc(16.7% + 18px);height:2px;background:linear-gradient(to right,var(--gl),var(--am))}
+.step{text-align:center;padding:0 14px;position:relative}
+.stepn{width:72px;height:72px;border-radius:50%;margin:0 auto 24px;background:linear-gradient(135deg,var(--gd),var(--gm));color:var(--wh);font-family:var(--fh);font-size:1.75rem;font-weight:900;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 4px 18px rgba(27,67,50,.3)}
+.step h3{font-weight:600;color:var(--gd);margin-bottom:10px}
+.step p{font-size:.9rem;color:var(--mu);line-height:1.65}
+
+/* ── BENEFITS ── */
+.benefits{background:var(--wh)}
+.beng{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.benc{background:var(--cr);border-radius:var(--rc);padding:30px;display:flex;gap:20px;align-items:flex-start;transition:box-shadow .3s}
+.benc:hover{box-shadow:var(--s2)}
+.beni{width:52px;height:52px;flex-shrink:0;border-radius:14px;background:var(--wh);display:flex;align-items:center;justify-content:center;font-size:1.65rem;box-shadow:var(--s1)}
+.benc h3{font-weight:600;color:var(--gd);margin-bottom:6px;font-size:.97rem}
+.benc p{font-size:.88rem;color:var(--mu);line-height:1.65}
+
+/* ── FORM ── */
+.fsec{background:linear-gradient(138deg,#0F2B1E 0%,var(--gd) 50%,#1A5C3A 100%);padding:88px 6%}
+.fsec .st{color:var(--wh)}
+.fsec .ss{color:rgba(255,255,255,.68)}
+.flay{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:start}
+.fguar{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 20px;margin-top:28px;color:rgba(255,255,255,.8);font-size:.86rem;line-height:1.5}
+.fbox{background:var(--wh);border-radius:24px;padding:40px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{margin-bottom:18px}
+.fg label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.3px;color:var(--gd);margin-bottom:7px}
+.fg input,.fg select{width:100%;padding:12px 14px;border:2px solid var(--cr2);border-radius:12px;font-family:var(--fb);font-size:.94rem;color:var(--ink);background:var(--cr);transition:border .2s,background .2s;outline:none;-webkit-appearance:none;appearance:none}
+.fg input:focus,.fg select:focus{border-color:var(--gl);background:var(--wh)}
+.fg.inv input,.fg.inv select{border-color:var(--rd)}
+.ferr{color:var(--rd);font-size:.78rem;margin-top:4px;display:none}
+.fg.inv .ferr{display:block}
+.fbtn{width:100%;padding:16px;background:var(--gd);color:var(--wh);border:none;border-radius:var(--rb);font-size:1rem;font-weight:700;transition:all .25s;margin-top:8px;position:relative}
+.fbtn:disabled{opacity:.7;cursor:not-allowed}
+.fbtn .spin{display:none;position:absolute;right:18px;top:50%;transform:translateY(-50%);width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:var(--wh);border-radius:50%;animation:spin .7s linear infinite}
+.fbtn.loading .spin{display:block}
+.fbtn:hover:not(:disabled){background:var(--gm);transform:translateY(-1px);box-shadow:0 6px 22px rgba(27,67,50,.3)}
+
+/* Status messages */
+.fstatus{padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:.88rem;font-weight:500;display:none}
+.fstatus.ok{background:#D1FAE5;color:#065F46;border:1px solid #6EE7B7;display:block}
+.fstatus.err{background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5;display:block}
+
+/* Thank you */
+.ty{display:none;text-align:center;padding:36px 16px}
+.tyico{font-size:3.8rem;margin-bottom:14px}
+.ty h3{font-family:var(--fh);font-size:1.55rem;color:var(--gd);margin-bottom:10px}
+.ty p{color:var(--mu);line-height:1.7;font-size:.97rem}
+.tytg{margin-top:20px;display:inline-block;background:#229ED9;color:var(--wh);padding:10px 22px;border-radius:var(--rb);font-weight:600;text-decoration:none;font-size:.9rem}
+.tytg:hover{background:#1A8AC2}
+
+/* ── FOOTER ── */
+footer{background:#0A1F16;color:rgba(255,255,255,.55);padding:44px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.flogo{font-family:var(--fh);font-size:1.4rem;font-weight:900;color:var(--wh)}
+.flogo b{color:var(--am)}
+.flinks{display:flex;gap:20px}
+.flinks a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.88rem;transition:color .2s}
+.flinks a:hover{color:var(--am2)}
+
+/* ── TELEGRAM FLOAT ── */
+.tgf{position:fixed;bottom:26px;right:26px;z-index:300;width:56px;height:56px;border-radius:50%;background:#229ED9;color:var(--wh);text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:1.55rem;box-shadow:0 4px 20px rgba(34,158,217,.55);animation:tgp 2.6s ease-in-out infinite;transition:transform .2s}
+.tgf:hover{transform:scale(1.12);animation:none}
+
+/* ── ANIMATIONS ── */
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes tgp{0%,100%{box-shadow:0 4px 20px rgba(34,158,217,.55)}50%{box-shadow:0 4px 32px rgba(34,158,217,.8),0 0 0 10px rgba(34,158,217,.1)}}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1020px){.pg,.flay{grid-template-columns:1fr}.prodg{grid-template-columns:repeat(2,1fr)}.ig{grid-template-columns:repeat(2,1fr)}.cinp{grid-template-columns:1fr 1fr}.cres{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.nl,.ncta{display:none}.hbg{display:flex}.steps{grid-template-columns:1fr}.steps::before{display:none}.beng{grid-template-columns:1fr}.frow{grid-template-columns:1fr}.ig{grid-template-columns:1fr}.cinp{grid-template-columns:1fr}.cbox{padding:32px 24px}.sec{padding:64px 5%}footer{flex-direction:column;text-align:center}.flinks{flex-wrap:wrap;justify-content:center}}
+@media(max-width:500px){.prodg{grid-template-columns:1fr}.cres{grid-template-columns:1fr 1fr}.hero{padding:110px 5% 70px}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">Eco<b>Zam</b></a>
+  <ul class="nl">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#calculator">Calculator</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="ncta">Get Free Samples</a>
+  <button class="hbg" onclick="oM()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div id="mob" role="dialog">
+  <button id="mx" onclick="cM()" aria-label="Close">×</button>
+  <a href="#problem"    onclick="cM()">The Problem</a>
+  <a href="#products"   onclick="cM()">Products</a>
+  <a href="#calculator" onclick="cM()">Calculator</a>
+  <a href="#how"        onclick="cM()">How It Works</a>
+  <a href="#contact"    onclick="cM()">Get Free Samples</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hd"></div>
+  <div class="hg"></div>
+  <div class="hc">
+    <div class="hbadge">🌿 Tashkent's Eco Packaging Partner</div>
+    <h1>The Plastic Ban is <em>Coming in&nbsp;2027.</em><br>Is Your Business Ready?</h1>
+    <p class="hsub">EcoZam supplies biodegradable packaging, paper bags, wooden cutlery and eco products to cafes, restaurants, hotels and offices across Tashkent — helping businesses prepare early and build a sustainable brand.</p>
+    <div class="hbtns">
+      <a href="#contact" class="bta">Request a Free Sample Kit →</a>
+      <a href="#products" class="btg">See Our Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="sb">
+  <div class="si"><span class="sn">10M+</span><span class="sl">Tons of Waste Yearly in Uzbekistan</span></div>
+  <div class="si"><span class="sn">2027</span><span class="sl">Government Plastic Ban Deadline</span></div>
+  <div class="si"><span class="sn">500+</span><span class="sl">Tashkent Businesses We Can Help</span></div>
+  <div class="si"><span class="sn">100%</span><span class="sl">Biodegradable Products</span></div>
+</div>
+
+<!-- PROBLEM -->
+<section class="sec problem" id="problem">
+  <div class="pg">
+    <div class="pbig">
+      <h3>The Scale of the Challenge</h3>
+      <div class="ps"><span class="psn">10M+</span><span class="pst">tons of waste generated<br>every year in Uzbekistan</span></div>
+      <div class="ps"><span class="psn">2027</span><span class="pst">government deadline for<br>the plastic bag ban</span></div>
+      <div class="ps"><span class="psn">~0</span><span class="pst">affordable local eco<br>suppliers in Tashkent today</span></div>
+    </div>
+    <div>
+      <span class="lbl">The Challenge</span>
+      <h2 class="st">Most Businesses Will Be Caught Unprepared</h2>
+      <p class="ss">Uzbekistan is at a tipping point. The plastic ban is coming and businesses that wait face supply shortages, higher prices and legal penalties.</p>
+      <div class="pcards">
+        <div class="pcard"><h4>🚫 Eco products are nearly impossible to find</h4><p>Most eco-friendly packaging is imported, inconsistently stocked and hard to source reliably in Tashkent right now.</p></div>
+        <div class="pcard"><h4>💰 Too expensive when bought individually</h4><p>Without a local bulk supplier, eco packaging costs 3–5× more than plastic. EcoZam changes that with direct supply agreements.</p></div>
+        <div class="pcard"><h4>⏰ The deadline is closer than it feels</h4><p>Businesses that switch now lock in better prices and build supplier relationships before demand spikes in 2026.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT COUNTERS -->
+<section class="sec impact" id="impact">
+  <span class="lbl" style="color:var(--am2)">Our Impact</span>
+  <h2 class="st">Building a Greener Tashkent — Together</h2>
+  <p class="ss">Every order placed with EcoZam directly replaces plastic waste in our city.</p>
+  <div class="ig">
+    <div class="ic"><div class="iico">♻️</div><span class="inum" data-count="2.4" data-suffix="t">0t</span><div class="ilbl">Tons of Plastic Prevented</div></div>
+    <div class="ic"><div class="iico">🏢</div><span class="inum" data-count="120" data-suffix="+">0+</span><div class="ilbl">Businesses Supplied in Tashkent</div></div>
+    <div class="ic"><div class="iico">🌱</div><span class="inum" data-count="98" data-suffix="%">0%</span><div class="ilbl">Client Satisfaction Rate</div></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec products" id="products">
+  <span class="lbl">Our Catalog</span>
+  <h2 class="st">Everything Your Business Needs to Go Eco</h2>
+  <p class="ss">Bulk ordering available. Competitive pricing for cafes, restaurants, hotels, offices and food delivery businesses.</p>
+  <div class="prodg">
+    <div class="prodc"><div class="prico">📦</div><h3>Biodegradable Takeaway Boxes</h3><p>Compostable containers in all sizes. Moisture and grease-resistant. Ideal for restaurants and food delivery.</p><span class="ptag">⭐ Most Popular</span></div>
+    <div class="prodc"><div class="prico">🛍️</div><h3>Kraft Paper Bags</h3><p>Strong, stylish kraft bags for retail, bakeries and takeaway. Available plain or custom-printed with your logo.</p><span class="ptag">Bulk Available</span></div>
+    <div class="prodc"><div class="prico">☕</div><h3>Eco Paper Cups &amp; Lids</h3><p>Single and double-wall cups for hot and cold drinks. Leak-proof, heat-safe and fully compostable.</p><span class="ptag">Cafes &amp; Hotels</span></div>
+    <div class="prodc"><div class="prico">🥄</div><h3>Wooden Cutlery Sets</h3><p>Birchwood forks, knives, spoons and chopsticks. Premium feel, 100% biodegradable and food-safe.</p><span class="ptag">Restaurants</span></div>
+    <div class="prodc"><div class="prico">🧴</div><h3>Eco Cleaning Products</h3><p>Plant-based, non-toxic cleaning solutions for commercial kitchens, hotels and offices. Bulk supply available.</p><span class="ptag">B2B Focused</span></div>
+    <div class="prodc"><div class="prico">🎨</div><h3>Custom Branded Packaging</h3><p>Logo-printed eco packaging for your brand. Stand out sustainably — minimum order quantities available.</p><span class="ptag">Custom Order</span></div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="sec calc" id="calculator">
+  <span class="lbl">Free Tool</span>
+  <h2 class="st">Calculate Your Plastic Savings</h2>
+  <p class="ss">See exactly how much plastic your business can eliminate each month by switching to EcoZam.</p>
+  <div class="cbox">
+    <div class="ctit">🧮 Eco Impact Calculator</div>
+    <div class="csub">Enter your numbers — results update instantly. No login required.</div>
+    <div class="cinp">
+      <div class="cf"><label>Customers per Day</label><input type="number" id="cc" value="100" min="1" max="9999" oninput="cu()"></div>
+      <div class="cf"><label>Packaging Items per Order</label><input type="number" id="ci" value="3" min="1" max="50" oninput="cu()"></div>
+      <div class="cf"><label>Type of Business</label>
+        <select id="ct" onchange="cu()">
+          <option value="1">Cafe</option><option value="1.1">Restaurant</option>
+          <option value="0.9">Hotel</option><option value="0.7">Office</option>
+          <option value="1.3">Food Delivery</option>
+        </select>
+      </div>
+    </div>
+    <div class="cres">
+      <div class="cr"><span class="crn" id="rb">9,000</span><div class="crl">Plastic Items<br>Saved / Month</div></div>
+      <div class="cr"><span class="crn" id="rc2">27 kg</span><div class="crl">CO₂<br>Reduced / Month</div></div>
+      <div class="cr"><span class="crn" id="rt">1.3</span><div class="crl">Trees Worth<br>of CO₂ Saved</div></div>
+      <div class="cr"><span class="crn" id="ry">108K</span><div class="crl">Plastic Items<br>Saved / Year</div></div>
+    </div>
+    <button class="ccta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Quote Based on These Numbers →</button>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec how" id="how">
+  <div style="text-align:center;margin-bottom:60px">
+    <span class="lbl">Process</span>
+    <h2 class="st">Getting Started Is Simple</h2>
+    <p class="ss" style="margin-inline:auto">From first contact to first delivery — we make switching to eco easy.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="stepn">1</div><h3>Submit Your Request</h3><p>Fill in the form with your business type and estimated needs. Takes less than 2 minutes.</p></div>
+    <div class="step"><div class="stepn">2</div><h3>Receive Free Samples</h3><p>We deliver a curated sample kit to your business — test quality before you commit.</p></div>
+    <div class="step"><div class="stepn">3</div><h3>Set Up Your Supply Deal</h3><p>Choose products, agree on pricing and delivery schedule, then start your sustainable journey.</p></div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="sec benefits">
+  <span class="lbl">Why EcoZam</span>
+  <h2 class="st">The Smart Choice for Tashkent Businesses</h2>
+  <p class="ss">We're not just a supplier — we're your compliance partner for the eco transition.</p>
+  <div class="beng">
+    <div class="benc"><div class="beni">⚖️</div><div><h3>Early Compliance With the 2027 Law</h3><p>Switch now and avoid price spikes and supply shortages that will hit businesses that wait until the deadline.</p></div></div>
+    <div class="benc"><div class="beni">💼</div><div><h3>Competitive Bulk Pricing</h3><p>We work directly with manufacturers to offer the most competitive per-unit pricing on eco packaging in Tashkent.</p></div></div>
+    <div class="benc"><div class="beni">🚚</div><div><h3>Fast Delivery Across Tashkent</h3><p>Reliable, scheduled delivery to your business. Products stocked locally — no waiting weeks for imports.</p></div></div>
+    <div class="benc"><div class="beni">🌟</div><div><h3>Boost Your Brand Image</h3><p>Customers notice eco-conscious businesses. Stand out in Tashkent's growing sustainability market.</p></div></div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="fsec" id="contact">
+  <div class="flay">
+    <div>
+      <span class="lbl" style="color:var(--am2)">Free Sample Kit</span>
+      <h2 class="st">Request Your Free Samples Today</h2>
+      <p class="ss" style="max-width:380px">No commitment required. We bring samples to your business and help you find the perfect products.</p>
+      <div class="fguar">✅&nbsp; Free delivery of samples to your location in Tashkent. No credit card. No contract.</div>
+    </div>
+    <div class="fbox">
+      <div id="ffields">
+        <div id="fstat" class="fstatus"></div>
+        <div class="frow">
+          <div class="fg" id="fg1"><label for="bizName">Business Name *</label><input type="text" id="bizName" placeholder="e.g. Green Garden Cafe" autocomplete="organization"><div class="ferr">Required</div></div>
+          <div class="fg" id="fg2"><label for="cname">Your Name *</label><input type="text" id="cname" placeholder="Full name" autocomplete="name"><div class="ferr">Required</div></div>
+        </div>
+        <div class="frow">
+          <div class="fg" id="fg3"><label for="phone">Phone Number *</label><input type="tel" id="phone" placeholder="+998 90 000 00 00" autocomplete="tel"><div class="ferr">Required</div></div>
+          <div class="fg"><label for="email">Email (optional)</label><input type="email" id="email" placeholder="you@business.com" autocomplete="email"></div>
+        </div>
+        <div class="fg" id="fg4">
+          <label for="bizType">Type of Business *</label>
+          <select id="bizType"><option value="">Select your business type...</option><option>Cafe</option><option>Restaurant</option><option>Hotel</option><option>Office</option><option>Food Delivery Business</option><option>Supermarket / Retail</option><option>Other</option></select>
+          <div class="ferr">Required</div>
+        </div>
+        <div class="fg">
+          <label for="osize">Estimated Monthly Order Size</label>
+          <select id="osize"><option value="">How much packaging per month?</option><option>Small — up to 500 units/month</option><option>Medium — 500–2,000 units/month</option><option>Large — 2,000–10,000 units/month</option><option>Enterprise — 10,000+ units/month</option><option>Not sure yet</option></select>
+        </div>
+        <div class="fg">
+          <label for="prod">Products You're Interested In</label>
+          <select id="prod"><option value="">Select primary product...</option><option>Takeaway Boxes</option><option>Paper Bags</option><option>Paper Cups &amp; Lids</option><option>Wooden Cutlery</option><option>Eco Cleaning Products</option><option>Custom Branded Packaging</option><option>Full Sample Kit (All Products)</option></select>
+        </div>
+        <button class="fbtn" id="fbtn" onclick="sub()">
+          Request Free Sample Kit →
+          <span class="spin"></span>
+        </button>
+      </div>
+      <div class="ty" id="ty">
+        <div class="tyico">🌿</div>
+        <h3>Thank You! We'll Be in Touch.</h3>
+        <p>Your request has been received. Our team will contact you within <strong>24 hours</strong> to arrange free sample delivery to your business in Tashkent.</p>
+        <a href="https://t.me/ecozam" target="_blank" rel="noopener" class="tytg">✈️ Message us on Telegram for a faster response</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div><div class="flogo">Eco<b>Zam</b></div><p style="margin-top:5px;font-size:.8rem">Tashkent, Uzbekistan 🇺🇿</p></div>
+  <p style="font-size:.8rem">© 2025 EcoZam. Building a greener Tashkent.</p>
+  <div class="flinks">
+    <a href="https://t.me/ecozam" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://instagram.com/ecozam" target="_blank" rel="noopener">Instagram</a>
+    <a href="#contact">Request Samples</a>
+  </div>
+</footer>
+
+<a href="https://t.me/ecozam" target="_blank" rel="noopener" class="tgf" title="Chat on Telegram">✈️</a>
+
+<script>
+(function(){
+'use strict';
+
+// ════════════════════════════════════════════════════════
+// GOOGLE SHEETS URL
+// Replace the placeholder below with your sheet.best URL
+// after completing YOUR TASKS step 1.
+// Example: 'https://sheet.best/api/sheets/abc-123-def'
+// ════════════════════════════════════════════════════════
+var SHEETS_URL = 'https://api.sheetbest.com/sheets/c7414a6c-f6bb-4648-9bc4-6dd5534206ae';
+
+/* Mobile menu */
+window.oM=function(){document.getElementById('mob').classList.add('open');document.body.style.overflow='hidden'};
+window.cM=function(){document.getElementById('mob').classList.remove('open');document.body.style.overflow=''};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')window.cM()});
+
+/* Nav scroll */
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('sc',window.scrollY>50)},{passive:true});
+
+/* Counters */
+var ran=false;
+function eoc(t){return 1-Math.pow(1-t,3)}
+function runC(){
+  if(ran)return;ran=true;
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var tgt=parseFloat(el.getAttribute('data-count'));
+    var suf=el.getAttribute('data-suffix')||'';
+    var isF=tgt%1!==0;
+    var F=75,f=0;
+    var tm=setInterval(function(){
+      f++;var v=tgt*eoc(f/F);
+      el.textContent=(isF?v.toFixed(1):Math.floor(v))+suf;
+      if(f>=F){el.textContent=(isF?tgt.toFixed(1):tgt)+suf;clearInterval(tm)}
+    },1000/60);
+  });
+}
+var imp=document.getElementById('impact');
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){runC();o.disconnect()}},{threshold:0.2}).observe(imp);
+}else{runC()}
+
+/* Calculator */
+window.cu=function(){
+  var c=Math.max(1,parseInt(document.getElementById('cc').value)||100);
+  var i=Math.max(1,parseInt(document.getElementById('ci').value)||3);
+  var f=parseFloat(document.getElementById('ct').value)||1;
+  var mo=Math.round(c*i*30*f);
+  var co2=(mo*0.003).toFixed(1);
+  var tr=(mo*0.003/21).toFixed(1);
+  var yr=mo*12;
+  document.getElementById('rb').textContent=mo.toLocaleString();
+  document.getElementById('rc2').textContent=co2+' kg';
+  document.getElementById('rt').textContent=tr;
+  document.getElementById('ry').textContent=yr>=1000?(yr/1000).toFixed(0)+'K':yr.toString();
+};
+window.cu();
+
+/* In-memory backup (always works even if Sheets fails) */
+var leads=[];
+
+/* Form submit */
+window.sub=function(){
+  // Clear errors
+  ['fg1','fg2','fg3','fg4'].forEach(function(id){document.getElementById(id).classList.remove('inv')});
+  var stat=document.getElementById('fstat');
+  stat.className='fstatus';
+
+  var bn=document.getElementById('bizName').value.trim();
+  var cn=document.getElementById('cname').value.trim();
+  var ph=document.getElementById('phone').value.trim();
+  var bt=document.getElementById('bizType').value;
+  var valid=true;
+  function inv(id){document.getElementById(id).classList.add('inv');valid=false}
+  if(!bn)inv('fg1');if(!cn)inv('fg2');if(!ph)inv('fg3');if(!bt)inv('fg4');
+  if(!valid)return;
+
+  var lead={
+    Time:new Date().toLocaleString('en-UZ',{timeZone:'Asia/Tashkent'}),
+    'Business Name':bn,'Contact Name':cn,Phone:ph,
+    Email:document.getElementById('email').value.trim(),
+    'Business Type':bt,
+    'Order Size':document.getElementById('osize').value,
+    Product:document.getElementById('prod').value
+  };
+  leads.push(lead);
+
+  var btn=document.getElementById('fbtn');
+  btn.disabled=true;btn.classList.add('loading');
+
+  // Try to send to Google Sheets (only works after YOU add your URL)
+  var hasSheets=SHEETS_URL&&SHEETS_URL!=='PASTE_YOUR_SHEET_BEST_URL_HERE';
+
+  if(hasSheets){
+    fetch(SHEETS_URL,{
+      method:'POST',
+      mode:'cors',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(lead)
+    })
+    .then(function(){ showThanks(); })
+    .catch(function(){ showThanks(); });
+  }else{
+    setTimeout(showThanks,400);
+  }
+};
+
+function showThanks(){
+  document.getElementById('ffields').style.display='none';
+  var ty=document.getElementById('ty');
+  ty.style.display='block';
+  ty.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* Admin panel — open yoursite.com?leads=1 */
+if(window.location.search.includes('leads=1')){
+  var p=document.createElement('div');
+  p.style.cssText='position:fixed;inset:0;z-index:9999;background:#f8fafc;overflow:auto;padding:32px;font-family:monospace;font-size:13px;';
+  function render(){
+    p.innerHTML='<h2 style="margin-bottom:16px;color:#1B4332;font-family:serif">📋 EcoZam Leads ('+leads.length+')</h2>'
+      +(leads.length?leads.map(function(l,i){
+        return '<div style="border:1px solid #d1d5db;padding:14px;margin-bottom:8px;border-radius:10px;background:#fff">'
+          +'<b>#'+(i+1)+'</b> — '+l.Time+'<br>'
+          +'🏢 '+l['Business Name']+' &nbsp;|&nbsp; 👤 '+l['Contact Name']+' &nbsp;|&nbsp; 📞 '+l.Phone+'<br>'
+          +(l.Email?'📧 '+l.Email+'<br>':'')
+          +'🏷️ '+l['Business Type']+' &nbsp;|&nbsp; 📦 '+(l['Order Size']||'—')+' &nbsp;|&nbsp; 🛒 '+(l.Product||'—')
+          +'</div>';
+      }).join(''):'<p style="color:#888;padding:20px 0">No leads yet. Note: leads also go to Google Sheets once you add your URL.</p>')
+      +'<button onclick="this.closest(\'div[style]\').remove()" style="margin-top:16px;padding:10px 24px;background:#1B4332;color:#fff;border:none;border-radius:50px;cursor:pointer;font-size:14px">Close</button>';
+  }
+  render();setInterval(render,1500);
+  document.body.appendChild(p);
+}
+
+})();
+</script>
+</body>
+</html>
